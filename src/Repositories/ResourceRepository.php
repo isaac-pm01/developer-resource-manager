@@ -51,4 +51,16 @@ class ResourceRepository
         'github_repo' => $githubRepo
     ]);
 }
+
+public function delete(int $id): void
+{
+    $stmt = $this->db->prepare(
+        "DELETE FROM resources WHERE id = :id"
+    );
+
+    $stmt->execute([
+        'id' => $id
+    ]);
+}
+
 }

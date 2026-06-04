@@ -30,4 +30,10 @@ class ResourceController
         $githubRepo
     );
 }
+
+public function delete(int $id): void
+{
+    $this->repository->delete($id);
+}
+
 }

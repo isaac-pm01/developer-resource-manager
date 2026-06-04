@@ -16,6 +16,16 @@ $controller = new ResourceController();
 
 $page = $_GET['page'] ?? 'list';
 
+if ($page === 'delete') {
+
+    $controller->delete(
+        (int) $_GET['id']
+    );
+
+    header('Location: /');
+    exit;
+}
+
 if ($page === 'create') {
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {

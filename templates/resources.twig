@@ -24,6 +24,7 @@ Store and manage development resources.
     <th>Name</th>
     <th>Category</th>
     <th>URL</th>
+    <th>Actions</th>
 </tr>
 
 </thead>
@@ -39,9 +40,22 @@ Store and manage development resources.
 <td>{{ resource.category }}</td>
 
 <td>
-    <a href="{{ resource.url }}">
+    <a href="{{ resource.url }}" target="_blank">
         Visit
     </a>
+</td>
+
+<td>
+
+    <a
+        href="?page=delete&id={{ resource.id }}"
+        class="btn btn-sm btn-danger"
+        onclick="return confirm('Delete this resource?')">
+
+        Delete
+
+    </a>
+
 </td>
 
 </tr>
