@@ -15,4 +15,19 @@ class ResourceController
     {
         return $this->repository->getAll();
     }
+
+    public function create(
+    string $name,
+    string $category,
+    string $url,
+    ?string $githubRepo = null
+): void
+{
+    $this->repository->create(
+        $name,
+        $category,
+        $url,
+        $githubRepo
+    );
+}
 }

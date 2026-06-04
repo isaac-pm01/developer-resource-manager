@@ -14,6 +14,30 @@ $twig = new \Twig\Environment($loader);
 
 $controller = new ResourceController();
 
+$page = $_GET['page'] ?? 'list';
+
+if ($page === 'create') {
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $controller->create(
+            $_POST['name'],
+            $_POST['category'],
+            $_POST['url'],
+            $_POST['github_repo'] ?: null
+        );
+
+        header('Location: /');
+        exit;
+    }
+
+    echo $twig->render(
+        'create.twig'
+    );
+
+    exit;
+}
+
 echo $twig->render(
     'resources.twig',
     [

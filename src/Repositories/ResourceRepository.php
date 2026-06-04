@@ -21,30 +21,34 @@ class ResourceRepository
     }
 
     public function create(
-        string $name,
-        string $category,
-        string $url
-    ): void
-    {
-        $stmt = $this->db->prepare("
-            INSERT INTO resources
-            (
-                name,
-                category,
-                url
-            )
-            VALUES
-            (
-                :name,
-                :category,
-                :url
-            )
-        ");
+    string $name,
+    string $category,
+    string $url,
+    ?string $githubRepo = null
+): void
+{
+    $stmt = $this->db->prepare("
+        INSERT INTO resources
+        (
+            name,
+            category,
+            url,
+            github_repo
+        )
+        VALUES
+        (
+            :name,
+            :category,
+            :url,
+            :github_repo
+        )
+    ");
 
-        $stmt->execute([
-            'name' => $name,
-            'category' => $category,
-            'url' => $url
-        ]);
-    }
+    $stmt->execute([
+        'name' => $name,
+        'category' => $category,
+        'url' => $url,
+        'github_repo' => $githubRepo
+    ]);
+}
 }
